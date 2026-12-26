@@ -27,7 +27,7 @@ Nota: como no hay dominio propio, la URL puede cambiar si se reinicia el tunel. 
 3. Selecciona el repositorio:
 
 ```text
-marksato13/PEPA-CyberResilience
+marksato13/sec-pepa-cyberresilience
 ```
 
 4. Rama:
