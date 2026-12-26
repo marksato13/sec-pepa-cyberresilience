@@ -56,8 +56,8 @@ Importante: no ejecutes `setup.sh` con `sudo`. El instalador usa `sudo` internam
 
 
 ```bash
-git clone https://github.com/marksato13/PEPA-CyberResilience.git
-cd PEPA-CyberResilience
+git clone https://github.com/marksato13/sec-pepa-cyberresilience.git
+cd sec-pepa-cyberresilience
 chmod +x setup.sh pepa.sh run.sh stop.sh status.sh
 ./setup.sh
 ```
@@ -217,7 +217,7 @@ git init
 git branch -M main
 git add .
 git commit -m "Initial open source release of PEPA CyberResilience"
-git remote add origin https://github.com/marksato13/PEPA-CyberResilience.git
+git remote add origin https://github.com/marksato13/sec-pepa-cyberresilience.git
 git push -u origin main
 ```
 

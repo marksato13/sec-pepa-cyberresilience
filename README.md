@@ -4,6 +4,8 @@
 
 PEPA CyberResilience es una herramienta open source para replicar una arquitectura Big Data de ciberseguridad en **Ubuntu Server**. Incluye instalacion automatizada, pipeline Spark, almacenamiento Parquet, dashboard Streamlit, simulador de eventos en vivo y una plantilla para integrar logs reales tipo SIEM.
 
+> **Tipo de repo:** Lab e investigación, según el estándar de repos de Ninja Tech. Es un trabajo académico (UPeU, 2026-1), sin cliente. Es público, así que no lleva direcciones reales, usuarios ni claves.
+
 ## Visualizacion publica
 
 Dashboard publico actual:
@@ -50,8 +52,8 @@ En una VM o servidor limpio con Ubuntu Server:
 sudo apt-get update
 sudo apt-get install -y git
 
-git clone https://github.com/marksato13/PEPA-CyberResilience.git
-cd PEPA-CyberResilience
+git clone https://github.com/marksato13/sec-pepa-cyberresilience.git
+cd sec-pepa-cyberresilience
 chmod +x setup.sh pepa.sh run.sh stop.sh status.sh
 ./setup.sh
 ./pepa.sh status
@@ -88,6 +90,12 @@ cloudflared tunnel --url http://localhost:8501
 - Parser base para logs reales: incluido.
 - Guia de despliegue publico: incluida.
 - Demo por Cloudflare Quick Tunnel: activo al momento de esta publicacion.
+
+## Que falta
+
+- `run.sh` fija la ruta de instalacion con un usuario concreto, mientras `config/pepa.env.example` usa `$HOME`. Solo funciona tal cual en el servidor original. PENDIENTE: pasarlo a `$HOME`.
+- El origen y la licencia de los tres CSV de `tablas/` no estan anotados. PENDIENTE: anotarlos en [tablas/README.md](tablas/README.md).
+- La URL publica depende de un Quick Tunnel y cambia si se reinicia. PENDIENTE: decidir una URL fija, como explica [docs/DESPLIEGUE_PUBLICO.md](docs/DESPLIEGUE_PUBLICO.md).
 
 ## Que instala automaticamente
 
@@ -129,8 +137,8 @@ Estos comandos son suficientes para duplicar el proyecto en un servidor limpio:
 sudo apt-get update
 sudo apt-get install -y git
 
-git clone https://github.com/marksato13/PEPA-CyberResilience.git
-cd PEPA-CyberResilience
+git clone https://github.com/marksato13/sec-pepa-cyberresilience.git
+cd sec-pepa-cyberresilience
 chmod +x setup.sh pepa.sh run.sh stop.sh status.sh
 ./setup.sh
 ./pepa.sh status
@@ -255,26 +263,24 @@ timestamp,attack_type,severity,country,industry,data_GB,outcome,duration_min
 
 ```text
 .
-├── pepa.sh
-├── setup.sh
-├── requirements.txt
-├── config/
-│   └── pepa.env.example
-├── docs/
-│   ├── IMPLEMENTACION.md
-│   └── MODOS_IMPLEMENTACION.md
-├── scripts/
-│   ├── pipeline_linux.py
-│   ├── dashboard.py
-│   ├── event_generator.py
-│   ├── ml_v2.py
+├── README.md
+├── AUTHORS.md
+├── LICENSE
+├── app.py                 Arranque para despliegue publico (prepara ~/bigdata y abre el dashboard)
+├── pepa.sh                CLI de operacion
+├── setup.sh               Instalador para Ubuntu Server
+├── run.sh · stop.sh · status.sh
+├── requirements.txt · packages.txt
+├── config/                Variables de entorno de ejemplo
+├── docs/                  Manuales, modos, historia y despliegue publico
+│   └── assets/            Imagenes de la documentacion
+├── sample_data/           Datos de muestra o sinteticos para pruebas publicas
+├── scripts/               Pipeline Spark, dashboard, generador, ML y parsers
 │   └── parsers/
-│       └── normalizer_template.py
-└── tablas/
-    ├── T1_global_threats.csv
-    ├── T2_ai_ml_events.csv
-    └── T3_synthesized.csv
+└── tablas/                Los tres CSV que procesa el pipeline
 ```
+
+Cada carpeta tiene su propio README. Los nombres en ingles (`sample_data`, `tablas`, `scripts`) no se cambian porque el codigo depende de esas rutas.
 
 ## Verificacion rapida
 
